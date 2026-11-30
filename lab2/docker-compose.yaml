@@ -1,0 +1,51 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    container_name: lab2-redis
+    command: ["redis-server", "--port", "${REDIS_PORT}", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    networks:
+      - lab2
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -p ${REDIS_PORT} ping | grep -qx PONG"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+
+  init:
+    image: redis:7.4-alpine
+    container_name: lab2-init
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: ["redis-cli", "-e", "-h", "${REDIS_HOST}", "-p", "${REDIS_PORT}", "SETNX", "visits", "0"]
+    networks:
+      - lab2
+
+  app:
+    build:
+      context: ../lab1
+      dockerfile: ../lab2/Dockerfile
+    image: lab2-counter:local
+    container_name: lab2-app
+    env_file: .env
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${HOST_PORT}:${PORT}"
+    networks:
+      - lab2
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${PORT}/health/ready', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+networks:
+  lab2:
+    driver: bridge
+
+volumes:
+  redis-data:
