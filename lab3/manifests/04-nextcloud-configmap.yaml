@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nextcloud-configmap
+  labels:
+    app: nextcloud
+data:
+  NEXTCLOUD_UPDATE: "1"
+  # Переменная для задания.
+  ALLOW_EMPTY_PASSWORD: "no"
+  POSTGRES_HOST: postgres-service
+  NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1"
