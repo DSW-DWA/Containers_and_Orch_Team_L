@@ -1,6 +1,6 @@
 # ЛР 3. Kubernetes, PostgreSQL и Nextcloud
 
-[Задание](lab3.md) · [Отчёт со скриншотами](REPORT.md)
+[Задание](lab3.pdf) · [Отчёт со скриншотами](REPORT.md)
 
 Нужны [Minikube](https://minikube.sigs.k8s.io/docs/start/), `kubectl` и поддерживаемый драйвер Minikube, например Docker.
 
