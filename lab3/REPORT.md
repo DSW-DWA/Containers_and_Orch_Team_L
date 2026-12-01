@@ -33,12 +33,6 @@
 
 Nextcloud сохраняет конфигурацию и файлы в PVC `nextcloud-data` и обновляется по `Recreate`. БД PostgreSQL хранится в `emptyDir`, срок жизни которого равен сроку жизни pod. Сервис PostgreSQL работает внутри кластера как `ClusterIP`, а сервис Nextcloud доступен через `NodePort`.
 
-Команды из каталога `lab3`.
-
-```sh
-kubectl --context=minikube create namespace lab3
-kubectl --context=minikube -n lab3 apply -f manifests/
-```
 
 **Скриншот 2. ConfigMap, Secret, Service, PVC, Deployment и pod в namespace `lab3`.**
 
