@@ -9,4 +9,5 @@ data:
   # Переменная для задания.
   ALLOW_EMPTY_PASSWORD: "no"
   POSTGRES_HOST: postgres-service
+  POSTGRES_DB: nextcloud
   NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1"
